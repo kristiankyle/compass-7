@@ -1,0 +1,2079 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Compass 7" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" content="#4F46E5" />
+  <title>Compass 7 · 7 Habits Weekly Planner</title>
+
+  <!-- Inter Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS with class-based Dark Mode -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    html, body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .pb-safe {
+      padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+    }
+    .progress-ring-circle {
+      transition: stroke-dashoffset 0.35s ease;
+      transform: rotate(-90deg);
+      transform-origin: 50% 50%;
+    }
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-view {
+      animation: fadeSlideIn 0.2s ease-out;
+    }
+    /* Hide scrollbars cleanly on horizontal pill strips */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 antialiased min-h-screen flex flex-col transition-colors duration-200">
+
+  <!-- ==================== TOP HEADER BAR ==================== -->
+  <header class="sticky top-0 z-30 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-7xl mx-auto px-3 sm:px-5 h-16 flex items-center justify-between gap-2">
+      <!-- Brand -->
+      <div class="flex items-center gap-2.5 shrink-0">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-600 to-indigo-500 text-white flex items-center justify-center shadow-sm">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"></circle>
+            <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon>
+          </svg>
+        </div>
+        <div class="leading-tight">
+          <div class="font-extrabold text-sm sm:text-base tracking-tight text-slate-900 dark:text-white">Compass 7</div>
+          <div class="text-[11px] font-medium text-slate-500 dark:text-slate-400 hidden sm:block">7 Habits · Focus Planner</div>
+        </div>
+      </div>
+
+      <!-- Desktop Navigation Tabs -->
+      <nav class="hidden md:flex items-center gap-1 bg-slate-100 dark:bg-slate-800/80 p-1 rounded-xl border border-slate-200/70 dark:border-slate-700/70" aria-label="Main navigation">
+        <button data-tab="today" class="desktop-nav-btn px-3 py-1.5 rounded-lg text-sm font-semibold transition-all flex items-center gap-1.5 min-h-[38px]">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2"></path><path d="M12 20v2"></path><path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path><path d="M2 12h2"></path><path d="M20 12h2"></path><path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path></svg>
+          <span>Today</span>
+        </button>
+        <button data-tab="focus" class="desktop-nav-btn px-3 py-1.5 rounded-lg text-sm font-semibold transition-all flex items-center gap-1.5 min-h-[38px]">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"></circle><path d="M12 9v4l2 2"></path><path d="M5 3 2 6"></path><path d="m22 6-3-3"></path><path d="M12 2v3"></path></svg>
+          <span>Focus</span>
+        </button>
+        <button data-tab="compass" class="desktop-nav-btn px-3 py-1.5 rounded-lg text-sm font-semibold transition-all flex items-center gap-1.5 min-h-[38px]">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+          <span>Compass</span>
+        </button>
+        <button data-tab="schedule" class="desktop-nav-btn px-3 py-1.5 rounded-lg text-sm font-semibold transition-all flex items-center gap-1.5 min-h-[38px]">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="4" rx="2" ry="2"></rect><line x1="16" x2="16" y1="2" y2="6"></line><line x1="8" x2="8" y1="2" y2="6"></line><line x1="3" x2="21" y1="10" y2="10"></line></svg>
+          <span>Schedule</span>
+        </button>
+        <button data-tab="habits" class="desktop-nav-btn px-3 py-1.5 rounded-lg text-sm font-semibold transition-all flex items-center gap-1.5 min-h-[38px]">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+          <span>Habits</span>
+        </button>
+      </nav>
+
+      <!-- Right: Mini Pomodoro Pill, Sync Badge, Theme Toggle -->
+      <div class="flex items-center gap-2 shrink-0">
+        <!-- Persistent Mini Pomodoro Timer Pill -->
+        <div id="mini-pomo-pill" class="hidden items-center gap-1.5 pl-2.5 pr-1.5 py-1 rounded-full bg-indigo-600 text-white text-xs font-bold shadow-sm">
+          <button id="mini-pomo-jump" class="flex items-center gap-1.5 hover:opacity-90 transition-opacity" title="Open Focus Timer">
+            <span id="mini-pomo-dot" class="w-2 h-2 rounded-full bg-emerald-300 animate-pulse"></span>
+            <span id="mini-pomo-time" class="tabular-nums tracking-tight">25:00</span>
+          </button>
+          <button id="mini-pomo-toggle" class="w-6 h-6 rounded-full bg-white/20 hover:bg-white/30 flex items-center justify-center transition-colors" aria-label="Pause or resume timer">
+            <svg id="mini-pomo-icon" class="w-3 h-3" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16" rx="1"></rect><rect x="14" y="4" width="4" height="16" rx="1"></rect></svg>
+          </button>
+        </div>
+
+        <!-- Sync Status Badge -->
+        <div id="sync-badge" class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200/80 dark:border-slate-700 text-xs font-semibold text-slate-600 dark:text-slate-300" title="Sync status">
+          <span id="sync-dot" class="w-2 h-2 rounded-full bg-amber-400"></span>
+          <span id="sync-text" class="hidden sm:inline">Connecting...</span>
+        </div>
+
+        <!-- Light / Dark Theme Toggle -->
+        <button id="theme-toggle-btn" class="w-9 h-9 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 flex items-center justify-center transition-colors" aria-label="Toggle dark mode" title="Toggle Light/Dark Mode">
+          <svg id="theme-icon-sun" class="w-4 h-4 hidden dark:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2"></path><path d="M12 20v2"></path><path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path><path d="M2 12h2"></path><path d="M20 12h2"></path><path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path></svg>
+          <svg id="theme-icon-moon" class="w-4 h-4 block dark:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN CONTENT ==================== -->
+  <main class="flex-1 w-full max-w-7xl mx-auto px-3 sm:px-5 pt-4 pb-24 md:pb-10">
+    <!-- Loading State -->
+    <div id="loading-view" class="flex flex-col items-center justify-center py-24 text-slate-400">
+      <div class="w-10 h-10 rounded-full border-4 border-indigo-200 dark:border-indigo-900 border-t-indigo-600 animate-spin mb-3"></div>
+      <p class="text-sm font-medium">Loading Compass 7...</p>
+    </div>
+
+    <!-- Active View Container -->
+    <div id="view-container" class="hidden"></div>
+  </main>
+
+  <!-- ==================== MOBILE BOTTOM NAVIGATION (5 TABS) ==================== -->
+  <nav class="md:hidden fixed bottom-0 inset-x-0 z-30 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-t border-slate-200 dark:border-slate-800 px-1.5 pt-1.5 pb-safe shadow-[0_-4px_20px_-6px_rgba(15,23,42,0.12)]" aria-label="Mobile navigation">
+    <div class="grid grid-cols-5 gap-1 max-w-md mx-auto">
+      <button data-tab="today" class="mobile-nav-btn flex flex-col items-center justify-center py-1.5 px-1 rounded-xl min-h-[52px] transition-colors">
+        <svg class="w-5 h-5 mb-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2"></path><path d="M12 20v2"></path><path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path><path d="M2 12h2"></path><path d="M20 12h2"></path><path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path></svg>
+        <span class="text-[11px] font-semibold leading-tight">Today</span>
+      </button>
+      <button data-tab="focus" class="mobile-nav-btn flex flex-col items-center justify-center py-1.5 px-1 rounded-xl min-h-[52px] transition-colors">
+        <svg class="w-5 h-5 mb-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"></circle><path d="M12 9v4l2 2"></path><path d="M5 3 2 6"></path><path d="m22 6-3-3"></path><path d="M12 2v3"></path></svg>
+        <span class="text-[11px] font-semibold leading-tight">Focus</span>
+      </button>
+      <button data-tab="compass" class="mobile-nav-btn flex flex-col items-center justify-center py-1.5 px-1 rounded-xl min-h-[52px] transition-colors">
+        <svg class="w-5 h-5 mb-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+        <span class="text-[11px] font-semibold leading-tight">Compass</span>
+      </button>
+      <button data-tab="schedule" class="mobile-nav-btn flex flex-col items-center justify-center py-1.5 px-1 rounded-xl min-h-[52px] transition-colors">
+        <svg class="w-5 h-5 mb-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="4" rx="2" ry="2"></rect><line x1="16" x2="16" y1="2" y2="6"></line><line x1="8" x2="8" y1="2" y2="6"></line><line x1="3" x2="21" y1="10" y2="10"></line></svg>
+        <span class="text-[11px] font-semibold leading-tight">Schedule</span>
+      </button>
+      <button data-tab="habits" class="mobile-nav-btn flex flex-col items-center justify-center py-1.5 px-1 rounded-xl min-h-[52px] transition-colors">
+        <svg class="w-5 h-5 mb-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+        <span class="text-[11px] font-semibold leading-tight">Habits</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ==================== MODAL OVERLAY ==================== -->
+  <div id="modal-backdrop" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div id="modal-panel" class="w-full sm:max-w-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-t-3xl sm:rounded-2xl shadow-2xl p-5 sm:p-6 max-h-[90vh] overflow-y-auto"></div>
+  </div>
+
+  <!-- ==================== TOAST NOTIFICATION ==================== -->
+  <div id="toast-container" class="fixed bottom-20 md:bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none transition-all duration-300 opacity-0 translate-y-2">
+    <div id="toast-message" class="px-4 py-2.5 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-xs sm:text-sm font-semibold shadow-lg whitespace-nowrap"></div>
+  </div>
+
+  <!-- ==================== APPLICATION SCRIPT ==================== -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    /* =========================================================================
+       CONSTANTS & HELPERS
+       ========================================================================= */
+    const DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+    const DAY_FULL = {
+      Mon: 'Monday', Tue: 'Tuesday', Wed: 'Wednesday',
+      Thu: 'Thursday', Fri: 'Friday', Sat: 'Saturday', Sun: 'Sunday'
+    };
+
+    const SCHEDULE_BLOCKS = [
+      { id: 'bigRock', label: 'Daily #1 Big Rock', time: 'Top Priority', highlight: true },
+      { id: 'morning', label: 'Morning', time: '06:00–09:00' },
+      { id: 'lateMorning', label: 'Late Morning', time: '09:00–12:00' },
+      { id: 'midday', label: 'Midday', time: '12:00–14:00' },
+      { id: 'afternoon', label: 'Afternoon', time: '14:00–17:00' },
+      { id: 'lateAfternoon', label: 'Late Afternoon', time: '17:00–19:30' },
+      { id: 'evening', label: 'Evening', time: '19:30–22:00' },
+      { id: 'buffer', label: 'Buffer / Notes', time: 'Flexible' }
+    ];
+
+    const LIFE_ROLES = [
+      'Work / Research',
+      'Health & Fitness',
+      'Learning & Growth',
+      'Creator',
+      'Family & Friends',
+      'Personal Admin'
+    ];
+
+    const LOCAL_STORAGE_KEY = 'compass7_planner_state_v2';
+    const THEME_STORAGE_KEY = 'compass7_theme_v1';
+
+    function getCurrentDayKey() {
+      const idx = new Date().getDay(); // 0=Sun..6=Sat
+      return idx === 0 ? 'Sun' : DAYS[idx - 1];
+    }
+    const actualToday = getCurrentDayKey();
+
+    function uid(prefix = 'id') {
+      return `${prefix}_${Math.random().toString(36).slice(2, 9)}`;
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function emptyDaysMap() {
+      return { Mon: false, Tue: false, Wed: false, Thu: false, Fri: false, Sat: false, Sun: false };
+    }
+
+    /* =========================================================================
+       STARTER DATA (LOADED ONLY ON FIRST RUN)
+       ========================================================================= */
+    function createStarterState() {
+      return {
+        weekTitle: 'Week of Dec 7 – Dec 13, 2026',
+        weekTheme: 'Protect Quadrant II deep work & stay consistent with health',
+        sharpenSaw: [
+          { id: 'saw_phys', pillar: 'Physical', color: 'emerald', goal: '5x gym strength sessions, 14k daily steps & hit protein/calorie targets', done: false },
+          { id: 'saw_ment', pillar: 'Mental', color: 'indigo', goal: 'Thursday Mandarin class + 20m daily vocabulary & listening drills', done: false },
+          { id: 'saw_soc', pillar: 'Social / Emotional', color: 'amber', goal: 'Call family on Sunday & have one unhurried dinner with friends', done: false },
+          { id: 'saw_spir', pillar: 'Spiritual', color: 'violet', goal: '10m morning quiet reflection & Sunday 15-minute weekly compass reset', done: false }
+        ],
+        bigRocks: [
+          { id: 'br_1', role: 'Work / Research', title: 'Finish core experiment analysis & draft weekly lab report', quadrant: 'Q2', day: 'Mon', hours: 4, pomodoros: 0, done: false },
+          { id: 'br_2', role: 'Health & Fitness', title: 'Complete 5x gym sessions & hit daily 14k steps + protein target', quadrant: 'Q2', day: 'Tue', hours: 5, pomodoros: 0, done: false },
+          { id: 'br_3', role: 'Learning & Growth', title: 'Attend Mandarin class & complete weekly tone/vocab review', quadrant: 'Q2', day: 'Thu', hours: 3, pomodoros: 0, done: false },
+          { id: 'br_4', role: 'Creator', title: 'Script, record voiceover, and edit 1 short-form video', quadrant: 'Q2', day: 'Sat', hours: 2.5, pomodoros: 0, done: false },
+          { id: 'br_5', role: 'Family & Friends', title: 'Video call family & catch up with close friends', quadrant: 'Q2', day: 'Sun', hours: 2, pomodoros: 0, done: false },
+          { id: 'br_6', role: 'Personal Admin', title: 'Clear bills, grocery restock, and organize next week calendar', quadrant: 'Q1', day: 'Fri', hours: 1.5, pomodoros: 0, done: false }
+        ],
+        sandPebbles: [
+          { id: 'sp_1', text: 'Restock soy milk, oats, fruit, and high-protein staples', priority: 'Med', done: false },
+          { id: 'sp_2', text: 'Reply to non-urgent messages & clear inbox', priority: 'Low', done: false },
+          { id: 'sp_3', text: 'Back up research notes & tidy desk', priority: 'High', done: false }
+        ],
+        schedule: {
+          Mon: { bigRock: 'Deep work: Experiment analysis & lab notes', morning: 'Morning walk + 10m reflection', lateMorning: 'Q2 Deep Work Block (2 Pomodoros)', midday: 'High-protein lunch + walk', afternoon: 'Lab tasks & meetings', lateAfternoon: 'Gym: Upper Body Strength', evening: 'Mandarin flashcards + wind down', buffer: 'Keep 30m open for unexpected emails' },
+          Tue: { bigRock: 'Draft results section & review citations', morning: 'Steps + breakfast', lateMorning: 'Q2 Writing Block (2 Pomodoros)', midday: 'Lunch & short rest', afternoon: 'Research implementation', lateAfternoon: 'Gym: Lower Body Strength', evening: 'Reading & stretch', buffer: '' },
+          Wed: { bigRock: 'Mid-week research milestone check', morning: 'Morning steps + review compass', lateMorning: 'Q2 Technical Deep Work', midday: 'Lunch + errands', afternoon: 'Team sync & code review', lateAfternoon: 'Active recovery / 14k steps walk', evening: 'Mandarin listening practice', buffer: 'Mid-week buffer block' },
+          Thu: { bigRock: 'Mandarin class + finalize weekly report', morning: 'Morning walk + vocab prep', lateMorning: 'Finalize weekly lab report', midday: 'Lunch', afternoon: 'Research follow-ups', lateAfternoon: 'Gym: Push Session', evening: 'Mandarin Class', buffer: '' },
+          Fri: { bigRock: 'Wrap up weekly deliverables & personal admin', morning: 'Morning steps', lateMorning: 'Wrap up research tasks', midday: 'Lunch with colleagues', afternoon: 'Personal admin & inbox zero', lateAfternoon: 'Gym: Pull Session', evening: 'Relax / dinner with friends', buffer: '' },
+          Sat: { bigRock: 'Script & film 1 short-form creator video', morning: 'Slow morning + coffee', lateMorning: 'Creator Block: Script & record', midday: 'Lunch & groceries', afternoon: 'Video editing & export', lateAfternoon: 'Gym: Conditioning / Full Body', evening: 'Free evening', buffer: '' },
+          Sun: { bigRock: '15-Min Weekly Review & Family Call', morning: 'Morning walk + reflection', lateMorning: 'Meal prep & tidy space', midday: 'Lunch', afternoon: 'Family video call', lateAfternoon: 'Compass 7 Sunday Weekly Reset', evening: 'Early wind-down for Monday', buffer: '' }
+        },
+        dailyBigRockDone: emptyDaysMap(),
+        habits: [
+          { id: 'hab_1', name: '14,000 Daily Steps', pillar: 'Physical', target: 7, days: emptyDaysMap() },
+          { id: 'hab_2', name: 'Gym Strength Session', pillar: 'Physical', target: 5, days: emptyDaysMap() },
+          { id: 'hab_3', name: 'Hit Protein & Calorie Target', pillar: 'Physical', target: 6, days: emptyDaysMap() },
+          { id: 'hab_4', name: '20m Mandarin Practice', pillar: 'Mental', target: 6, days: emptyDaysMap() },
+          { id: 'hab_5', name: '10m Morning Reflection', pillar: 'Spiritual', target: 7, days: emptyDaysMap() }
+        ],
+        review: {
+          wins: '',
+          slipped: '',
+          sawCheck: '',
+          nextFocus: ''
+        },
+        pomodoro: {
+          settings: {
+            focus: 25,
+            shortBreak: 5,
+            longBreak: 15,
+            sessionsBeforeLong: 4,
+            soundEnabled: true,
+            autoStart: false
+          },
+          logs: []
+        }
+      };
+    }
+
+    function normalizeState(raw) {
+      const base = createStarterState();
+      if (!raw || typeof raw !== 'object') return base;
+      return {
+        ...base,
+        ...raw,
+        sharpenSaw: Array.isArray(raw.sharpenSaw) ? raw.sharpenSaw : base.sharpenSaw,
+        bigRocks: Array.isArray(raw.bigRocks)
+          ? raw.bigRocks.map(r => ({ ...r, pomodoros: Number(r.pomodoros) || 0 }))
+          : base.bigRocks,
+        sandPebbles: Array.isArray(raw.sandPebbles) ? raw.sandPebbles : base.sandPebbles,
+        schedule: { ...base.schedule, ...(raw.schedule || {}) },
+        dailyBigRockDone: { ...base.dailyBigRockDone, ...(raw.dailyBigRockDone || {}) },
+        habits: Array.isArray(raw.habits)
+          ? raw.habits.map(h => ({ ...h, days: { ...emptyDaysMap(), ...(h.days || {}) } }))
+          : base.habits,
+        review: { ...base.review, ...(raw.review || {}) },
+        pomodoro: {
+          settings: { ...base.pomodoro.settings, ...(raw.pomodoro?.settings || {}) },
+          logs: Array.isArray(raw.pomodoro?.logs) ? raw.pomodoro.logs : []
+        }
+      };
+    }
+
+    /* =========================================================================
+       APP STATE & UI STATE
+       ========================================================================= */
+    let state = createStarterState();
+
+    let ui = {
+      activeTab: 'today',
+      selectedDay: actualToday,
+      scheduleMobileDay: actualToday,
+      filterQuadrant: 'ALL',
+      showPomoSettings: false
+    };
+
+    /* =========================================================================
+       THEME (LIGHT / DARK MODE)
+       ========================================================================= */
+    function initTheme() {
+      let saved = null;
+      try { saved = localStorage.getItem(THEME_STORAGE_KEY); } catch (e) {}
+      const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      const isDark = saved ? saved === 'dark' : prefersDark;
+      document.documentElement.classList.toggle('dark', isDark);
+    }
+
+    function toggleTheme() {
+      const isDark = document.documentElement.classList.toggle('dark');
+      try { localStorage.setItem(THEME_STORAGE_KEY, isDark ? 'dark' : 'light'); } catch (e) {}
+    }
+
+    /* =========================================================================
+       CLOUD SYNC (FIREBASE FIRESTORE WITH STANDALONE LOCAL FALLBACK)
+       ========================================================================= */
+    let db = null;
+    let currentUser = null;
+    let docRef = null;
+    let saveTimer = null;
+    let isRemoteUpdate = false;
+
+    function setSyncBadge(status, label) {
+      const dot = document.getElementById('sync-dot');
+      const text = document.getElementById('sync-text');
+      if (!dot || !text) return;
+      const colors = {
+        synced: 'bg-emerald-500',
+        saving: 'bg-amber-400 animate-pulse',
+        local: 'bg-sky-500',
+        error: 'bg-rose-500'
+      };
+      dot.className = `w-2 h-2 rounded-full ${colors[status] || 'bg-slate-400'}`;
+      text.textContent = label;
+    }
+
+    function saveLocalBackup() {
+      try {
+        localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        // Ignore storage quota errors
+      }
+    }
+
+    function loadLocalBackup() {
+      try {
+        const raw = localStorage.getItem(LOCAL_STORAGE_KEY);
+        if (raw) return normalizeState(JSON.parse(raw));
+      } catch (e) {}
+      return null;
+    }
+
+    function scheduleSave(immediate = false) {
+      saveLocalBackup();
+      if (!docRef || !currentUser) {
+        setSyncBadge('local', 'Saved locally');
+        return;
+      }
+      setSyncBadge('saving', 'Saving...');
+      clearTimeout(saveTimer);
+      saveTimer = setTimeout(async () => {
+        if (!currentUser || !docRef) return;
+        try {
+          await setDoc(docRef, {
+            payload: JSON.stringify(state),
+            updatedAt: Date.now()
+          }, { merge: true });
+          setSyncBadge('synced', 'Cloud synced');
+        } catch (err) {
+          console.error('Cloud save error:', err);
+          setSyncBadge('error', 'Sync error');
+        }
+      }, immediate ? 80 : 450);
+    }
+
+    async function initCloudSync() {
+      // Load local backup immediately if available so UI is instant
+      const local = loadLocalBackup();
+      if (local) state = local;
+
+      const hasFirebase = typeof __firebase_config !== 'undefined' && __firebase_config;
+      if (!hasFirebase) {
+        setSyncBadge('local', 'Offline ready');
+        finishInitialLoad();
+        return;
+      }
+
+      try {
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'compass-7-app';
+        const firebaseConfig = JSON.parse(__firebase_config);
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        db = getFirestore(app);
+
+        // RULE 3: Auth before queries
+        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+          const cred = await signInWithCustomToken(auth, __initial_auth_token);
+          currentUser = cred.user;
+        } else {
+          const cred = await signInAnonymously(auth);
+          currentUser = cred.user;
+        }
+
+        if (!currentUser) {
+          setSyncBadge('local', 'Offline ready');
+          finishInitialLoad();
+          return;
+        }
+
+        // RULE 1: Strict private user path
+        docRef = doc(db, 'artifacts', appId, 'users', currentUser.uid, 'compass7', 'plannerData');
+
+        let initialized = false;
+        onSnapshot(
+          docRef,
+          (snap) => {
+            if (snap.exists() && snap.data()?.payload) {
+              try {
+                isRemoteUpdate = true;
+                state = normalizeState(JSON.parse(snap.data().payload));
+                saveLocalBackup();
+                setSyncBadge('synced', 'Cloud synced');
+              } catch (e) {
+                console.error('Parse error:', e);
+              } finally {
+                isRemoteUpdate = false;
+              }
+            } else {
+              // Seed cloud on first run
+              scheduleSave(true);
+            }
+
+            if (!initialized) {
+              initialized = true;
+              finishInitialLoad();
+            } else {
+              render();
+            }
+          },
+          (err) => {
+            console.error('Firestore listener error:', err);
+            setSyncBadge('local', 'Offline ready');
+            if (!initialized) {
+              initialized = true;
+              finishInitialLoad();
+            }
+          }
+        );
+      } catch (err) {
+        console.error('Firebase init error:', err);
+        setSyncBadge('local', 'Offline ready');
+        finishInitialLoad();
+      }
+    }
+
+    function finishInitialLoad() {
+      const loadingEl = document.getElementById('loading-view');
+      const viewEl = document.getElementById('view-container');
+      if (loadingEl) loadingEl.classList.add('hidden');
+      if (viewEl) viewEl.classList.remove('hidden');
+
+      if (!pomo.startedOnce) {
+        pomo.totalSec = getPomoDurationSec(pomo.mode);
+        pomo.remainingSec = pomo.totalSec;
+      }
+      render();
+      updatePomoDOM();
+    }
+
+    /* =========================================================================
+       POMODORO FOCUS TIMER ENGINE (APP-WIDE)
+       ========================================================================= */
+    let pomo = {
+      mode: 'focus', // 'focus' | 'shortBreak' | 'longBreak'
+      remainingSec: 25 * 60,
+      totalSec: 25 * 60,
+      running: false,
+      startedOnce: false,
+      intervalId: null,
+      cycleCount: 0,
+      linkedType: 'daily', // 'daily' | 'rock' | 'schedule' | 'custom'
+      linkedId: '',        // rock.id or schedule block id
+      customTask: ''
+    };
+
+    function formatMMSS(sec) {
+      const s = Math.max(0, Math.floor(sec));
+      const m = Math.floor(s / 60);
+      const rem = s % 60;
+      return `${String(m).padStart(2, '0')}:${String(rem).padStart(2, '0')}`;
+    }
+
+    function getPomoDurationSec(mode) {
+      const cfg = state.pomodoro?.settings || { focus: 25, shortBreak: 5, longBreak: 15 };
+      if (mode === 'shortBreak') return (Number(cfg.shortBreak) || 5) * 60;
+      if (mode === 'longBreak') return (Number(cfg.longBreak) || 15) * 60;
+      return (Number(cfg.focus) || 25) * 60;
+    }
+
+    function getLinkedTaskLabel() {
+      if (pomo.linkedType === 'daily') {
+        return state.schedule[actualToday]?.bigRock || "Today's #1 Big Rock";
+      }
+      if (pomo.linkedType === 'rock') {
+        const rock = state.bigRocks.find(r => r.id === pomo.linkedId);
+        return rock ? rock.title : "Today's #1 Big Rock";
+      }
+      if (pomo.linkedType === 'schedule') {
+        const block = SCHEDULE_BLOCKS.find(b => b.id === pomo.linkedId);
+        const text = state.schedule[actualToday]?.[pomo.linkedId];
+        return text || (block ? `${block.label} Block` : 'Scheduled Block');
+      }
+      return pomo.customTask.trim() || 'Focused Deep Work';
+    }
+
+    function playPomoChime() {
+      if (!state.pomodoro?.settings?.soundEnabled) return;
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        const now = ctx.currentTime;
+        const notes = [523.25, 659.25, 783.99]; // C5-E5-G5 pleasant chime
+        notes.forEach((freq, idx) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, now + idx * 0.14);
+          gain.gain.setValueAtTime(0.001, now + idx * 0.14);
+          gain.gain.exponentialRampToValueAtTime(0.13, now + idx * 0.14 + 0.04);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.14 + 0.65);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now + idx * 0.14);
+          osc.stop(now + idx * 0.14 + 0.7);
+        });
+      } catch (e) {}
+    }
+
+    function updateDocumentTitle() {
+      if (pomo.running) {
+        document.title = `${formatMMSS(pomo.remainingSec)} • Compass 7`;
+      } else {
+        document.title = 'Compass 7 · 7 Habits Weekly Planner';
+      }
+    }
+
+    function updatePomoDOM() {
+      updateDocumentTitle();
+
+      // 1. Header Mini-Timer Pill
+      const pill = document.getElementById('mini-pomo-pill');
+      const pillTime = document.getElementById('mini-pomo-time');
+      const pillDot = document.getElementById('mini-pomo-dot');
+      const pillIcon = document.getElementById('mini-pomo-icon');
+      if (pill && pillTime) {
+        const showPill = pomo.startedOnce && ui.activeTab !== 'focus';
+        pill.className = `${showPill ? 'flex' : 'hidden'} items-center gap-1.5 pl-2.5 pr-1.5 py-1 rounded-full text-white text-xs font-bold shadow-sm transition-colors ${
+          pomo.mode === 'focus' ? 'bg-indigo-600' : 'bg-amber-500'
+        }`;
+        pillTime.textContent = formatMMSS(pomo.remainingSec);
+        if (pillDot) {
+          pillDot.className = `w-2 h-2 rounded-full ${pomo.running ? 'bg-emerald-300 animate-pulse' : 'bg-white/60'}`;
+        }
+        if (pillIcon) {
+          pillIcon.innerHTML = pomo.running
+            ? '<rect x="6" y="4" width="4" height="16" rx="1"></rect><rect x="14" y="4" width="4" height="16" rx="1"></rect>'
+            : '<polygon points="6 4 20 12 6 20 6 4"></polygon>';
+        }
+      }
+
+      // 2. Today Tab Quick-Timer Readout
+      const quickTime = document.getElementById('today-quick-pomo-time');
+      if (quickTime) quickTime.textContent = formatMMSS(pomo.remainingSec);
+
+      // 3. Focus Tab Ring & Clock
+      const clockEl = document.getElementById('pomo-clock-display');
+      const ringEl = document.getElementById('pomo-ring-circle');
+      if (clockEl) clockEl.textContent = formatMMSS(pomo.remainingSec);
+      if (ringEl) {
+        const r = 108;
+        const circ = 2 * Math.PI * r;
+        const progress = pomo.totalSec > 0 ? (pomo.totalSec - pomo.remainingSec) / pomo.totalSec : 0;
+        ringEl.style.strokeDashoffset = circ * (1 - Math.min(1, Math.max(0, progress)));
+      }
+    }
+
+    function startPomo() {
+      if (pomo.running) return;
+      pomo.running = true;
+      pomo.startedOnce = true;
+      pomo.intervalId = setInterval(() => {
+        if (pomo.remainingSec > 1) {
+          pomo.remainingSec -= 1;
+          updatePomoDOM();
+        } else {
+          completePomoPhase(false);
+        }
+      }, 1000);
+      updatePomoDOM();
+      if (ui.activeTab === 'focus' || ui.activeTab === 'today') render();
+    }
+
+    function pausePomo() {
+      pomo.running = false;
+      clearInterval(pomo.intervalId);
+      pomo.intervalId = null;
+      updatePomoDOM();
+      if (ui.activeTab === 'focus' || ui.activeTab === 'today') render();
+    }
+
+    function resetPomo() {
+      pausePomo();
+      pomo.startedOnce = false;
+      pomo.totalSec = getPomoDurationSec(pomo.mode);
+      pomo.remainingSec = pomo.totalSec;
+      updatePomoDOM();
+      if (ui.activeTab === 'focus' || ui.activeTab === 'today') render();
+    }
+
+    function switchPomoMode(newMode, autoStart = false) {
+      pausePomo();
+      pomo.mode = newMode;
+      pomo.totalSec = getPomoDurationSec(newMode);
+      pomo.remainingSec = pomo.totalSec;
+      pomo.startedOnce = autoStart;
+      if (autoStart) startPomo();
+      else {
+        updatePomoDOM();
+        if (ui.activeTab === 'focus' || ui.activeTab === 'today') render();
+      }
+    }
+
+    function extendPomo(minutes = 5) {
+      const addSec = minutes * 60;
+      pomo.remainingSec += addSec;
+      pomo.totalSec += addSec;
+      updatePomoDOM();
+      showToast(`Added +${minutes} min`);
+    }
+
+    function completePomoPhase(skipped = false) {
+      pausePomo();
+      const cfg = state.pomodoro.settings;
+      const targetCycles = Math.max(1, Number(cfg.sessionsBeforeLong) || 4);
+
+      if (pomo.mode === 'focus') {
+        if (!skipped) {
+          const mins = Math.max(1, Math.round(pomo.totalSec / 60));
+          const taskTitle = getLinkedTaskLabel();
+          const timeStr = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+
+          state.pomodoro.logs.unshift({
+            id: uid('pm'),
+            day: actualToday,
+            task: taskTitle,
+            minutes: mins,
+            time: timeStr
+          });
+
+          if (pomo.linkedType === 'rock' && pomo.linkedId) {
+            const rock = state.bigRocks.find(r => r.id === pomo.linkedId);
+            if (rock) rock.pomodoros = (Number(rock.pomodoros) || 0) + 1;
+          }
+
+          pomo.cycleCount += 1;
+          playPomoChime();
+          showToast(`Focus complete! +${mins}m logged`);
+          scheduleSave(true);
+        }
+
+        const nextMode = pomo.cycleCount > 0 && pomo.cycleCount % targetCycles === 0 ? 'longBreak' : 'shortBreak';
+        switchPomoMode(nextMode, !skipped && !!cfg.autoStart);
+      } else {
+        if (!skipped) {
+          playPomoChime();
+          showToast('Break finished! Ready to focus');
+        }
+        switchPomoMode('focus', !skipped && !!cfg.autoStart);
+      }
+    }
+
+    function launchFocusFor(type, id, label) {
+      pomo.linkedType = type;
+      pomo.linkedId = id || '';
+      if (type === 'custom') pomo.customTask = label || 'Focused Deep Work';
+      if (!pomo.running) {
+        pomo.mode = 'focus';
+        pomo.totalSec = getPomoDurationSec('focus');
+        pomo.remainingSec = pomo.totalSec;
+      }
+      switchTab('focus');
+      showToast(`Linked: ${label || getLinkedTaskLabel()}`);
+    }
+
+    /* =========================================================================
+       METRICS CALCULATIONS
+       ========================================================================= */
+    function computeMetrics() {
+      const totalRocks = state.bigRocks.length;
+      const doneRocks = state.bigRocks.filter(r => r.done).length;
+      const rocksPct = totalRocks ? Math.round((doneRocks / totalRocks) * 100) : 0;
+
+      const totalSaw = state.sharpenSaw.length;
+      const doneSaw = state.sharpenSaw.filter(s => s.done).length;
+      const sawPct = totalSaw ? Math.round((doneSaw / totalSaw) * 100) : 0;
+
+      let totalHabitTarget = 0;
+      let totalHabitDone = 0;
+      state.habits.forEach(h => {
+        const doneCount = DAYS.filter(d => h.days?.[d]).length;
+        totalHabitDone += Math.min(doneCount, h.target || 7);
+        totalHabitTarget += (h.target || 7);
+      });
+      const habitsPct = totalHabitTarget ? Math.round((totalHabitDone / totalHabitTarget) * 100) : 0;
+
+      const totalHours = state.bigRocks.reduce((sum, r) => sum + (Number(r.hours) || 0), 0);
+
+      const logs = state.pomodoro?.logs || [];
+      const todayLogs = logs.filter(l => l.day === actualToday);
+      const todayPomos = todayLogs.length;
+      const todayFocusMins = todayLogs.reduce((sum, l) => sum + (Number(l.minutes) || 0), 0);
+
+      return { totalRocks, doneRocks, rocksPct, totalSaw, doneSaw, sawPct, habitsPct, totalHours, todayPomos, todayFocusMins };
+    }
+
+    /* =========================================================================
+       UI HELPERS: TOAST, MODAL, NAVIGATION
+       ========================================================================= */
+    let toastTimer = null;
+    function showToast(msg) {
+      const container = document.getElementById('toast-container');
+      const text = document.getElementById('toast-message');
+      if (!container || !text) return;
+      text.textContent = msg;
+      container.classList.remove('opacity-0', 'translate-y-2');
+      container.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        container.classList.add('opacity-0', 'translate-y-2');
+        container.classList.remove('opacity-100', 'translate-y-0');
+      }, 2400);
+    }
+
+    function openModal(html) {
+      const backdrop = document.getElementById('modal-backdrop');
+      const panel = document.getElementById('modal-panel');
+      if (!backdrop || !panel) return;
+      panel.innerHTML = html;
+      backdrop.classList.remove('hidden');
+    }
+
+    function closeModal() {
+      const backdrop = document.getElementById('modal-backdrop');
+      if (backdrop) backdrop.classList.add('hidden');
+    }
+
+    function switchTab(tab) {
+      ui.activeTab = tab;
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function updateNavStyles() {
+      document.querySelectorAll('.desktop-nav-btn').forEach(btn => {
+        const active = btn.dataset.tab === ui.activeTab;
+        btn.className = `desktop-nav-btn px-3 py-1.5 rounded-lg text-sm font-semibold transition-all flex items-center gap-1.5 min-h-[38px] ${
+          active
+            ? 'bg-white dark:bg-slate-900 text-indigo-600 dark:text-indigo-400 shadow-xs'
+            : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+        }`;
+      });
+      document.querySelectorAll('.mobile-nav-btn').forEach(btn => {
+        const active = btn.dataset.tab === ui.activeTab;
+        btn.className = `mobile-nav-btn flex flex-col items-center justify-center py-1.5 px-1 rounded-xl min-h-[52px] transition-colors ${
+          active
+            ? 'text-indigo-600 dark:text-indigo-400 bg-indigo-50/80 dark:bg-indigo-950/60'
+            : 'text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200'
+        }`;
+      });
+    }
+
+    /* =========================================================================
+       MASTER RENDER DISPATCHER
+       ========================================================================= */
+    function render() {
+      updateNavStyles();
+      updatePomoDOM();
+      const container = document.getElementById('view-container');
+      if (!container) return;
+
+      if (ui.activeTab === 'today') {
+        container.innerHTML = renderTodayView();
+        bindTodayEvents();
+      } else if (ui.activeTab === 'focus') {
+        container.innerHTML = renderFocusView();
+        bindFocusEvents();
+      } else if (ui.activeTab === 'compass') {
+        container.innerHTML = renderCompassView();
+        bindCompassEvents();
+      } else if (ui.activeTab === 'schedule') {
+        container.innerHTML = renderScheduleView();
+        bindScheduleEvents();
+      } else if (ui.activeTab === 'habits') {
+        container.innerHTML = renderHabitsView();
+        bindHabitsEvents();
+      }
+    }
+
+    /* =========================================================================
+       VIEW 1: TODAY DASHBOARD
+       ========================================================================= */
+    function renderTodayView() {
+      const m = computeMetrics();
+      const day = ui.selectedDay;
+      const daySched = state.schedule[day] || {};
+      const isBigRockDone = !!state.dailyBigRockDone[day];
+      const dayRocks = state.bigRocks.filter(r => r.day === day);
+
+      const habitsDoneToday = state.habits.filter(h => h.days?.[day]).length;
+      const habitsTotal = state.habits.length;
+      const habitPctToday = habitsTotal ? Math.round((habitsDoneToday / habitsTotal) * 100) : 0;
+      const hr = 24;
+      const hCirc = 2 * Math.PI * hr;
+      const hOffset = hCirc * (1 - habitPctToday / 100);
+
+      const isFocusMode = pomo.mode === 'focus';
+
+      return `
+        <div class="animate-view space-y-5">
+          <!-- Day Switcher Pills -->
+          <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1">
+            ${DAYS.map(d => {
+              const active = d === day;
+              const isActual = d === actualToday;
+              return `
+                <button data-select-day="${d}" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold shrink-0 transition-all border ${
+                  active
+                    ? 'bg-indigo-600 text-white border-indigo-600 shadow-xs'
+                    : 'bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-800 hover:border-indigo-300'
+                }">
+                  ${d}${isActual ? ' · Today' : ''}
+                </button>
+              `;
+            }).join('')}
+          </div>
+
+          <!-- Compact Quick Pomodoro Focus Bar (Immediately visible on launch) -->
+          <section class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="w-11 h-11 rounded-xl flex items-center justify-center shrink-0 ${isFocusMode ? 'bg-indigo-100 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-400' : 'bg-amber-100 dark:bg-amber-950 text-amber-600 dark:text-amber-400'}">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="13" r="8"></circle><path d="M12 9v4l2 2"></path><path d="M5 3 2 6"></path><path d="m22 6-3-3"></path></svg>
+              </div>
+              <div class="min-w-0">
+                <div class="flex items-center gap-2">
+                  <span class="text-[11px] font-bold uppercase tracking-wider ${isFocusMode ? 'text-indigo-600 dark:text-indigo-400' : 'text-amber-600 dark:text-amber-400'}">
+                    ${pomo.mode === 'focus' ? 'Quick Pomodoro' : pomo.mode === 'shortBreak' ? 'Short Break' : 'Long Break'}
+                  </span>
+                  <span class="text-[11px] font-semibold text-slate-400">· ${m.todayPomos} 🍅 (${m.todayFocusMins}m) today</span>
+                </div>
+                <p class="text-sm font-semibold text-slate-800 dark:text-slate-200 truncate">${escapeHtml(getLinkedTaskLabel())}</p>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between sm:justify-end gap-2.5 shrink-0">
+              <div id="today-quick-pomo-time" class="text-2xl font-extrabold tabular-nums tracking-tight text-slate-900 dark:text-white px-2">
+                ${formatMMSS(pomo.remainingSec)}
+              </div>
+              <button id="today-quick-pomo-toggle" class="px-4 h-10 rounded-xl font-bold text-xs sm:text-sm text-white flex items-center gap-1.5 transition-colors ${
+                pomo.running ? 'bg-slate-800 dark:bg-slate-700 hover:bg-slate-700' : 'bg-indigo-600 hover:bg-indigo-700'
+              }">
+                ${pomo.running
+                  ? `<svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16" rx="1"></rect><rect x="14" y="4" width="4" height="16" rx="1"></rect></svg><span>Pause</span>`
+                  : `<svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg><span>${pomo.startedOnce ? 'Resume' : 'Start'}</span>`
+                }
+              </button>
+              <button id="today-open-full-timer" class="px-3 h-10 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors">
+                Full Timer
+              </button>
+            </div>
+          </section>
+
+          <!-- Today's #1 Big Rock Highlight Card -->
+          <section class="rounded-2xl p-5 shadow-sm border transition-colors ${
+            isBigRockDone
+              ? 'bg-emerald-50 dark:bg-emerald-950/40 border-emerald-200 dark:border-emerald-800'
+              : 'bg-gradient-to-br from-indigo-600 to-indigo-700 border-indigo-600 text-white'
+          }">
+            <div class="flex items-start justify-between gap-3">
+              <div class="flex items-start gap-3 min-w-0 flex-1">
+                <button id="toggle-daily-big-rock" class="mt-0.5 w-7 h-7 rounded-lg flex items-center justify-center shrink-0 border-2 transition-colors ${
+                  isBigRockDone
+                    ? 'bg-emerald-500 border-emerald-500 text-white'
+                    : 'border-white/60 hover:border-white bg-white/10'
+                }" aria-label="Toggle Daily #1 Big Rock">
+                  ${isBigRockDone ? '<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg>' : ''}
+                </button>
+                <div class="min-w-0 flex-1">
+                  <div class="text-[11px] font-bold uppercase tracking-wider ${isBigRockDone ? 'text-emerald-700 dark:text-emerald-400' : 'text-indigo-200'}">
+                    ${DAY_FULL[day]}'s #1 Big Rock
+                  </div>
+                  <input id="daily-big-rock-input" type="text" value="${escapeHtml(daySched.bigRock || '')}"
+                    placeholder="Define your single most important priority..."
+                    class="w-full mt-1 bg-transparent text-base sm:text-lg font-bold outline-none border-b border-transparent focus:border-current pb-0.5 ${
+                      isBigRockDone ? 'line-through text-emerald-900 dark:text-emerald-200' : 'text-white placeholder-indigo-200'
+                    }" />
+                </div>
+              </div>
+              <button id="focus-daily-big-rock" class="px-3.5 h-10 rounded-xl font-bold text-xs flex items-center gap-1.5 shrink-0 transition-colors ${
+                isBigRockDone
+                  ? 'bg-white dark:bg-slate-800 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-700'
+                  : 'bg-white text-indigo-700 hover:bg-indigo-50 shadow-xs'
+              }">
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
+                <span>Focus</span>
+              </button>
+            </div>
+          </section>
+
+          <!-- Main 2-Column Dashboard Grid -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+            <!-- Left Column: Assigned Big Rocks + Time Blocks -->
+            <div class="lg:col-span-7 space-y-5">
+              <!-- Assigned Big Rocks for Selected Day -->
+              <section class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-xs">
+                <div class="flex items-center justify-between mb-3.5">
+                  <h2 class="text-base font-bold text-slate-900 dark:text-white">Assigned Big Rocks (${day})</h2>
+                  <button id="today-go-compass" class="text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:underline">Manage All →</button>
+                </div>
+                ${dayRocks.length === 0
+                  ? `<p class="text-sm text-slate-400 py-4 text-center border border-dashed border-slate-200 dark:border-slate-800 rounded-xl">No Big Rocks assigned specifically to ${DAY_FULL[day]}.</p>`
+                  : `<div class="space-y-2.5">
+                      ${dayRocks.map(rock => `
+                        <div class="flex items-center justify-between gap-3 p-3 rounded-xl border border-slate-200/80 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-800/40">
+                          <div class="flex items-center gap-3 min-w-0">
+                            <button data-today-toggle-rock="${rock.id}" class="w-6 h-6 rounded-lg border-2 flex items-center justify-center shrink-0 transition-colors ${
+                              rock.done ? 'bg-emerald-500 border-emerald-500 text-white' : 'border-slate-300 dark:border-slate-600'
+                            }">
+                              ${rock.done ? '<svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg>' : ''}
+                            </button>
+                            <div class="min-w-0">
+                              <p class="text-sm font-semibold truncate ${rock.done ? 'line-through text-slate-400' : 'text-slate-800 dark:text-slate-100'}">${escapeHtml(rock.title)}</p>
+                              <div class="flex items-center gap-2 mt-0.5 text-[11px] font-medium text-slate-500">
+                                <span class="text-indigo-600 dark:text-indigo-400 font-semibold">${escapeHtml(rock.role)}</span>
+                                <span>· ${rock.quadrant}</span>
+                                <span>· ${rock.hours}h</span>
+                                ${rock.pomodoros ? `<span>· 🍅 ${rock.pomodoros}</span>` : ''}
+                              </div>
+                            </div>
+                          </div>
+                          <button data-today-focus-rock="${rock.id}" class="w-9 h-9 rounded-xl bg-indigo-50 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-400 hover:bg-indigo-100 flex items-center justify-center shrink-0" title="Focus on this Big Rock">
+                            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
+                          </button>
+                        </div>
+                      `).join('')}
+                    </div>`
+                }
+              </section>
+
+              <!-- Today's Time Blocks -->
+              <section class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-xs">
+                <div class="flex items-center justify-between mb-3.5">
+                  <h2 class="text-base font-bold text-slate-900 dark:text-white">${DAY_FULL[day]}'s Time Blocks</h2>
+                  <button id="today-go-schedule" class="text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:underline">Full Week →</button>
+                </div>
+                <div class="space-y-2">
+                  ${SCHEDULE_BLOCKS.filter(b => b.id !== 'bigRock').map(block => {
+                    const val = daySched[block.id] || '';
+                    return `
+                      <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl border border-slate-200/70 dark:border-slate-800 hover:border-indigo-300 dark:hover:border-indigo-700 transition-colors">
+                        <button data-edit-block-day="${day}" data-edit-block-id="${block.id}" class="flex-1 text-left min-w-0">
+                          <div class="flex items-center gap-2">
+                            <span class="text-xs font-bold text-slate-700 dark:text-slate-300">${block.label}</span>
+                            <span class="text-[11px] text-slate-400">${block.time}</span>
+                          </div>
+                          <p class="text-xs sm:text-sm mt-0.5 truncate ${val ? 'text-slate-800 dark:text-slate-200 font-medium' : 'text-slate-400 italic'}">
+                            ${val ? escapeHtml(val) : 'Tap to plan block...'}
+                          </p>
+                        </button>
+                        <button data-focus-block-id="${block.id}" class="w-8 h-8 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-indigo-100 dark:hover:bg-indigo-950 text-slate-500 hover:text-indigo-600 flex items-center justify-center shrink-0" title="Start Pomodoro for this block">
+                          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
+                        </button>
+                      </div>
+                    `;
+                  }).join('')}
+                </div>
+              </section>
+            </div>
+
+            <!-- Right Column: Daily Habits Checklist with Completion Ring -->
+            <div class="lg:col-span-5">
+              <section class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-xs">
+                <div class="flex items-center justify-between mb-4">
+                  <div>
+                    <h2 class="text-base font-bold text-slate-900 dark:text-white">Daily Habits (${day})</h2>
+                    <p class="text-xs text-slate-500 mt-0.5">${habitsDoneToday} of ${habitsTotal} completed</p>
+                  </div>
+                  <div class="relative w-14 h-14 flex items-center justify-center">
+                    <svg class="w-14 h-14" viewBox="0 0 60 60">
+                      <circle cx="30" cy="30" r="${hr}" fill="none" class="stroke-slate-100 dark:stroke-slate-800" stroke-width="5"></circle>
+                      <circle cx="30" cy="30" r="${hr}" fill="none" stroke="#10B981" stroke-width="5" stroke-linecap="round"
+                        stroke-dasharray="${hCirc}" stroke-dashoffset="${hOffset}" class="progress-ring-circle"></circle>
+                    </svg>
+                    <span class="absolute text-xs font-extrabold text-slate-800 dark:text-white">${habitPctToday}%</span>
+                  </div>
+                </div>
+
+                <div class="space-y-2.5">
+                  ${state.habits.map(h => {
+                    const checked = !!h.days?.[day];
+                    return `
+                      <button data-today-habit="${h.id}" class="w-full flex items-center justify-between gap-3 p-3 rounded-xl border text-left transition-all ${
+                        checked
+                          ? 'bg-emerald-50/70 dark:bg-emerald-950/40 border-emerald-200 dark:border-emerald-800'
+                          : 'bg-slate-50/60 dark:bg-slate-800/40 border-slate-200/80 dark:border-slate-800 hover:border-emerald-300'
+                      }">
+                        <div class="flex items-center gap-3 min-w-0">
+                          <span class="w-6 h-6 rounded-full border-2 flex items-center justify-center shrink-0 transition-colors ${
+                            checked ? 'bg-emerald-500 border-emerald-500 text-white' : 'border-slate-300 dark:border-slate-600'
+                          }">
+                            ${checked ? '<svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg>' : ''}
+                          </span>
+                          <div class="min-w-0">
+                            <p class="text-sm font-semibold truncate ${checked ? 'line-through text-emerald-800 dark:text-emerald-300' : 'text-slate-800 dark:text-slate-100'}">${escapeHtml(h.name)}</p>
+                            <p class="text-[11px] text-slate-500">${escapeHtml(h.pillar)} · Target ${h.target}x/wk</p>
+                          </div>
+                        </div>
+                      </button>
+                    `;
+                  }).join('')}
+                </div>
+              </section>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function bindTodayEvents() {
+      document.querySelectorAll('[data-select-day]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          ui.selectedDay = btn.dataset.selectDay;
+          render();
+        });
+      });
+
+      document.getElementById('today-quick-pomo-toggle')?.addEventListener('click', () => {
+        if (pomo.running) pausePomo();
+        else startPomo();
+      });
+      document.getElementById('today-open-full-timer')?.addEventListener('click', () => switchTab('focus'));
+      document.getElementById('today-go-compass')?.addEventListener('click', () => switchTab('compass'));
+      document.getElementById('today-go-schedule')?.addEventListener('click', () => switchTab('schedule'));
+
+      document.getElementById('toggle-daily-big-rock')?.addEventListener('click', () => {
+        state.dailyBigRockDone[ui.selectedDay] = !state.dailyBigRockDone[ui.selectedDay];
+        scheduleSave();
+        render();
+      });
+
+      document.getElementById('daily-big-rock-input')?.addEventListener('input', (e) => {
+        if (!state.schedule[ui.selectedDay]) state.schedule[ui.selectedDay] = {};
+        state.schedule[ui.selectedDay].bigRock = e.target.value;
+        scheduleSave();
+      });
+
+      document.getElementById('focus-daily-big-rock')?.addEventListener('click', () => {
+        launchFocusFor('daily', '', state.schedule[ui.selectedDay]?.bigRock || "Today's #1 Big Rock");
+      });
+
+      document.querySelectorAll('[data-today-toggle-rock]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const rock = state.bigRocks.find(r => r.id === btn.dataset.todayToggleRock);
+          if (rock) {
+            rock.done = !rock.done;
+            scheduleSave();
+            render();
+          }
+        });
+      });
+
+      document.querySelectorAll('[data-today-focus-rock]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const rock = state.bigRocks.find(r => r.id === btn.dataset.todayFocusRock);
+          if (rock) launchFocusFor('rock', rock.id, rock.title);
+        });
+      });
+
+      document.querySelectorAll('[data-edit-block-id]').forEach(btn => {
+        btn.addEventListener('click', () => openScheduleEditModal(btn.dataset.editBlockDay, btn.dataset.editBlockId));
+      });
+
+      document.querySelectorAll('[data-focus-block-id]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const bId = btn.dataset.focusBlockId;
+          const label = state.schedule[ui.selectedDay]?.[bId] || SCHEDULE_BLOCKS.find(b => b.id === bId)?.label;
+          launchFocusFor('schedule', bId, label);
+        });
+      });
+
+      document.querySelectorAll('[data-today-habit]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const h = state.habits.find(x => x.id === btn.dataset.todayHabit);
+          if (h) {
+            h.days[ui.selectedDay] = !h.days[ui.selectedDay];
+            scheduleSave();
+            render();
+          }
+        });
+      });
+    }
+
+    /* =========================================================================
+       VIEW 2: PROMINENT POMODORO FOCUS TIMER ("FOCUS" TAB)
+       ========================================================================= */
+    function renderFocusView() {
+      const m = computeMetrics();
+      const cfg = state.pomodoro.settings;
+      const sessionsTarget = Math.max(1, Number(cfg.sessionsBeforeLong) || 4);
+      const completedInCycle = pomo.cycleCount % sessionsTarget;
+
+      const r = 108;
+      const circ = 2 * Math.PI * r;
+      const progress = pomo.totalSec > 0 ? (pomo.totalSec - pomo.remainingSec) / pomo.totalSec : 0;
+      const offset = circ * (1 - Math.min(1, Math.max(0, progress)));
+
+      const isFocus = pomo.mode === 'focus';
+      const ringColor = isFocus ? '#4F46E5' : '#F59E0B';
+      const modeLabel = pomo.mode === 'focus' ? 'Deep Focus' : pomo.mode === 'shortBreak' ? 'Short Break' : 'Long Break';
+
+      const selectVal = pomo.linkedType === 'daily'
+        ? 'daily'
+        : pomo.linkedType === 'custom'
+          ? 'custom'
+          : `${pomo.linkedType}:${pomo.linkedId}`;
+
+      return `
+        <div class="animate-view grid grid-cols-1 lg:grid-cols-12 gap-5">
+          <!-- Left: Main Circular Timer Card -->
+          <section class="lg:col-span-7 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-7 shadow-xs flex flex-col items-center">
+            <!-- Mode Selector Pills -->
+            <div class="w-full flex items-center justify-between gap-2 mb-5">
+              <div class="flex items-center gap-1 bg-slate-100 dark:bg-slate-800 p-1 rounded-xl flex-1 sm:flex-none">
+                ${[
+                  { id: 'focus', label: 'Focus' },
+                  { id: 'shortBreak', label: 'Short Break' },
+                  { id: 'longBreak', label: 'Long Break' }
+                ].map(t => `
+                  <button data-pomo-mode="${t.id}" class="flex-1 sm:flex-none px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all ${
+                    pomo.mode === t.id
+                      ? (t.id === 'focus' ? 'bg-indigo-600 text-white shadow-xs' : 'bg-amber-500 text-white shadow-xs')
+                      : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
+                  }">${t.label}</button>
+                `).join('')}
+              </div>
+
+              <button id="toggle-pomo-settings" class="w-10 h-10 rounded-xl border border-slate-200 dark:border-slate-700 flex items-center justify-center shrink-0 transition-colors ${
+                ui.showPomoSettings ? 'bg-indigo-50 dark:bg-indigo-950 border-indigo-300 text-indigo-600' : 'text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800'
+              }" title="Customize durations & presets">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+              </button>
+            </div>
+
+            <!-- Preset Switcher & Custom Inline Inputs -->
+            ${ui.showPomoSettings ? `
+              <div class="w-full mb-5 p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 space-y-3.5 animate-view">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Presets</span>
+                  <div class="flex items-center gap-1.5">
+                    <button data-pomo-preset="classic" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:border-indigo-400">Classic (25/5/15)</button>
+                    <button data-pomo-preset="deep" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:border-indigo-400">Deep Work (50/10/20)</button>
+                  </div>
+                </div>
+                <div class="grid grid-cols-3 gap-2.5">
+                  <div>
+                    <label class="block text-[11px] font-semibold text-slate-500 mb-1">Focus (min)</label>
+                    <input id="cfg-focus" type="number" min="1" max="120" value="${cfg.focus}" class="w-full h-10 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 text-sm font-bold" />
+                  </div>
+                  <div>
+                    <label class="block text-[11px] font-semibold text-slate-500 mb-1">Short (min)</label>
+                    <input id="cfg-short" type="number" min="1" max="60" value="${cfg.shortBreak}" class="w-full h-10 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 text-sm font-bold" />
+                  </div>
+                  <div>
+                    <label class="block text-[11px] font-semibold text-slate-500 mb-1">Long (min)</label>
+                    <input id="cfg-long" type="number" min="1" max="60" value="${cfg.longBreak}" class="w-full h-10 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 text-sm font-bold" />
+                  </div>
+                </div>
+                <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+                  <div class="flex flex-wrap items-center gap-4">
+                    <label class="inline-flex items-center gap-2 text-xs font-semibold cursor-pointer">
+                      <input id="cfg-sound" type="checkbox" ${cfg.soundEnabled ? 'checked' : ''} class="w-4 h-4 rounded text-indigo-600" />
+                      Sound Chime
+                    </label>
+                    <label class="inline-flex items-center gap-2 text-xs font-semibold cursor-pointer">
+                      <input id="cfg-autostart" type="checkbox" ${cfg.autoStart ? 'checked' : ''} class="w-4 h-4 rounded text-indigo-600" />
+                      Auto-Start Next
+                    </label>
+                  </div>
+                  <button id="save-pomo-settings" class="px-4 h-9 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">Apply</button>
+                </div>
+              </div>
+            ` : ''}
+
+            <!-- Large Animated SVG Countdown Ring -->
+            <div class="relative w-64 h-64 flex items-center justify-center my-2">
+              <svg class="w-64 h-64" viewBox="0 0 240 240">
+                <circle cx="120" cy="120" r="${r}" fill="none" class="stroke-slate-100 dark:stroke-slate-800" stroke-width="11"></circle>
+                <circle id="pomo-ring-circle" cx="120" cy="120" r="${r}" fill="none" stroke="${ringColor}" stroke-width="11" stroke-linecap="round"
+                  stroke-dasharray="${circ}" stroke-dashoffset="${offset}" class="progress-ring-circle"></circle>
+              </svg>
+              <div class="absolute inset-0 flex flex-col items-center justify-center text-center px-6">
+                <span class="text-xs font-extrabold uppercase tracking-widest ${isFocus ? 'text-indigo-600 dark:text-indigo-400' : 'text-amber-600 dark:text-amber-400'} mb-1">${modeLabel}</span>
+                <div id="pomo-clock-display" class="text-5xl font-extrabold tabular-nums tracking-tight text-slate-900 dark:text-white">${formatMMSS(pomo.remainingSec)}</div>
+                <!-- 4-Dot Pomodoro Cycle Indicator -->
+                <div class="flex items-center gap-2 mt-3.5" title="4-round cycle toward Long Break">
+                  ${Array.from({ length: sessionsTarget }).map((_, idx) => `
+                    <span class="w-2.5 h-2.5 rounded-full transition-colors ${idx < completedInCycle ? 'bg-indigo-600 dark:bg-indigo-400' : 'bg-slate-200 dark:bg-slate-700'}"></span>
+                  `).join('')}
+                </div>
+              </div>
+            </div>
+
+            <!-- Controls: Reset, Start/Pause, +5m, Skip -->
+            <div class="flex flex-wrap items-center justify-center gap-2.5 mt-5 w-full">
+              <button id="pomo-reset-btn" class="w-12 h-12 rounded-2xl border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 flex items-center justify-center" title="Reset">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path><path d="M3 3v5h5"></path></svg>
+              </button>
+              <button id="pomo-start-pause-btn" class="px-8 h-12 rounded-2xl font-bold text-sm text-white shadow-sm flex items-center gap-2 transition-all ${
+                pomo.running ? 'bg-slate-900 dark:bg-slate-700 hover:bg-slate-800' : (isFocus ? 'bg-indigo-600 hover:bg-indigo-700' : 'bg-amber-500 hover:bg-amber-600')
+              }">
+                ${pomo.running
+                  ? `<svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16" rx="1"></rect><rect x="14" y="4" width="4" height="16" rx="1"></rect></svg><span>Pause</span>`
+                  : `<svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg><span>${pomo.startedOnce ? 'Resume' : 'Start Focus'}</span>`
+                }
+              </button>
+              <button id="pomo-extend-btn" class="px-3.5 h-12 rounded-2xl border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 text-xs font-bold" title="Extend by 5 minutes">+5m</button>
+              <button id="pomo-skip-btn" class="w-12 h-12 rounded-2xl border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 flex items-center justify-center" title="Skip phase">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 4 15 12 5 20 5 4"></polygon><line x1="19" y1="5" x2="19" y2="19"></line></svg>
+              </button>
+            </div>
+          </section>
+
+          <!-- Right: Active Task Linker + Stats & Completed Sessions Log -->
+          <div class="lg:col-span-5 space-y-5">
+            <!-- Active Task Linker -->
+            <section class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-xs space-y-3">
+              <div>
+                <h2 class="text-base font-bold text-slate-900 dark:text-white">Active Task Linker</h2>
+                <p class="text-xs text-slate-500 mt-0.5">Link a Big Rock, schedule block, or custom task</p>
+              </div>
+              <select id="pomo-task-select" class="w-full h-11 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 text-sm font-medium outline-none focus:border-indigo-500">
+                <option value="daily" ${selectVal === 'daily' ? 'selected' : ''}>Today's #1 Big Rock: ${escapeHtml((state.schedule[actualToday]?.bigRock || 'Not set').slice(0, 42))}</option>
+                <optgroup label="Compass Big Rocks">
+                  ${state.bigRocks.map(rock => `
+                    <option value="rock:${rock.id}" ${selectVal === `rock:${rock.id}` ? 'selected' : ''}>[${escapeHtml(rock.role)}] ${escapeHtml(rock.title.slice(0, 42))}</option>
+                  `).join('')}
+                </optgroup>
+                <optgroup label="Today's Schedule Blocks">
+                  ${SCHEDULE_BLOCKS.filter(b => b.id !== 'bigRock').map(b => `
+                    <option value="schedule:${b.id}" ${selectVal === `schedule:${b.id}` ? 'selected' : ''}>${b.label}: ${escapeHtml((state.schedule[actualToday]?.[b.id] || 'Open block').slice(0, 38))}</option>
+                  `).join('')}
+                </optgroup>
+                <option value="custom" ${selectVal === 'custom' ? 'selected' : ''}>Custom Task...</option>
+              </select>
+
+              ${pomo.linkedType === 'custom' ? `
+                <input id="pomo-custom-input" type="text" value="${escapeHtml(pomo.customTask)}" placeholder="Enter custom focus task..."
+                  class="w-full h-11 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 px-3.5 text-sm outline-none focus:border-indigo-500" />
+              ` : ''}
+            </section>
+
+            <!-- Today's Focus Stats & Completed Sessions Log -->
+            <section class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-xs space-y-4">
+              <div class="grid grid-cols-2 gap-3">
+                <div class="rounded-xl bg-indigo-50 dark:bg-indigo-950/50 border border-indigo-100 dark:border-indigo-900 p-3.5 text-center">
+                  <div class="text-2xl font-extrabold text-indigo-700 dark:text-indigo-400">${m.todayPomos}</div>
+                  <div class="text-xs font-semibold text-indigo-600/80 dark:text-indigo-300">Sessions Today</div>
+                </div>
+                <div class="rounded-xl bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-100 dark:border-emerald-900 p-3.5 text-center">
+                  <div class="text-2xl font-extrabold text-emerald-700 dark:text-emerald-400">${m.todayFocusMins}m</div>
+                  <div class="text-xs font-semibold text-emerald-600/80 dark:text-emerald-300">Focus Mins Today</div>
+                </div>
+              </div>
+
+              <div>
+                <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2.5">Completed Sessions</h3>
+                ${state.pomodoro.logs.length === 0
+                  ? `<p class="text-sm text-slate-400 text-center py-6 border border-dashed border-slate-200 dark:border-slate-800 rounded-xl">Complete a Focus round to log it here.</p>`
+                  : `<div class="space-y-2 max-h-60 overflow-y-auto pr-1">
+                      ${state.pomodoro.logs.slice(0, 15).map(log => `
+                        <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700/70">
+                          <div class="min-w-0">
+                            <p class="text-xs font-semibold text-slate-800 dark:text-slate-100 truncate">${escapeHtml(log.task)}</p>
+                            <p class="text-[11px] text-slate-400">${escapeHtml(log.day)} · ${escapeHtml(log.time)}</p>
+                          </div>
+                          <span class="px-2 py-0.5 rounded-lg text-xs font-bold bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 shrink-0">${log.minutes}m</span>
+                        </div>
+                      `).join('')}
+                    </div>`
+                }
+              </div>
+            </section>
+          </div>
+        </div>
+      `;
+    }
+
+    function bindFocusEvents() {
+      document.querySelectorAll('[data-pomo-mode]').forEach(btn => {
+        btn.addEventListener('click', () => switchPomoMode(btn.dataset.pomoMode, false));
+      });
+      document.getElementById('toggle-pomo-settings')?.addEventListener('click', () => {
+        ui.showPomoSettings = !ui.showPomoSettings;
+        render();
+      });
+      document.querySelectorAll('[data-pomo-preset]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const isDeep = btn.dataset.pomoPreset === 'deep';
+          state.pomodoro.settings.focus = isDeep ? 50 : 25;
+          state.pomodoro.settings.shortBreak = isDeep ? 10 : 5;
+          state.pomodoro.settings.longBreak = isDeep ? 20 : 15;
+          scheduleSave(true);
+          resetPomo();
+          showToast(isDeep ? 'Deep Work preset (50/10/20)' : 'Classic preset (25/5/15)');
+        });
+      });
+      document.getElementById('save-pomo-settings')?.addEventListener('click', () => {
+        const cfg = state.pomodoro.settings;
+        cfg.focus = Math.min(120, Math.max(1, parseInt(document.getElementById('cfg-focus').value, 10) || 25));
+        cfg.shortBreak = Math.min(60, Math.max(1, parseInt(document.getElementById('cfg-short').value, 10) || 5));
+        cfg.longBreak = Math.min(60, Math.max(1, parseInt(document.getElementById('cfg-long').value, 10) || 15));
+        cfg.soundEnabled = document.getElementById('cfg-sound').checked;
+        cfg.autoStart = document.getElementById('cfg-autostart').checked;
+        ui.showPomoSettings = false;
+        scheduleSave(true);
+        if (!pomo.running) {
+          pomo.totalSec = getPomoDurationSec(pomo.mode);
+          pomo.remainingSec = pomo.totalSec;
+        }
+        showToast('Timer settings saved');
+        render();
+      });
+      document.getElementById('pomo-start-pause-btn')?.addEventListener('click', () => pomo.running ? pausePomo() : startPomo());
+      document.getElementById('pomo-reset-btn')?.addEventListener('click', resetPomo);
+      document.getElementById('pomo-extend-btn')?.addEventListener('click', () => extendPomo(5));
+      document.getElementById('pomo-skip-btn')?.addEventListener('click', () => completePomoPhase(true));
+
+      document.getElementById('pomo-task-select')?.addEventListener('change', (e) => {
+        const v = e.target.value;
+        if (v === 'daily') { pomo.linkedType = 'daily'; pomo.linkedId = ''; }
+        else if (v === 'custom') { pomo.linkedType = 'custom'; pomo.linkedId = ''; }
+        else {
+          const [type, id] = v.split(':');
+          pomo.linkedType = type;
+          pomo.linkedId = id;
+        }
+        render();
+      });
+      document.getElementById('pomo-custom-input')?.addEventListener('input', (e) => {
+        pomo.customTask = e.target.value;
+      });
+    }
+
+    /* =========================================================================
+       VIEW 3: COMPASS & BIG ROCKS ("COMPASS" TAB)
+       ========================================================================= */
+    function renderCompassView() {
+      const m = computeMetrics();
+      const filteredRocks = state.bigRocks.filter(r => ui.filterQuadrant === 'ALL' || r.quadrant === ui.filterQuadrant);
+
+      return `
+        <div class="animate-view space-y-5">
+          <!-- Week Title, Theme & 4 Live KPI Cards -->
+          <section class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-xs space-y-4">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+              <div>
+                <label class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Week Title / Range</label>
+                <input id="week-title-input" type="text" value="${escapeHtml(state.weekTitle)}"
+                  class="w-full mt-0.5 text-lg font-extrabold bg-transparent border-b border-transparent focus:border-indigo-500 outline-none pb-0.5" />
+              </div>
+              <div>
+                <label class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Weekly Theme</label>
+                <input id="week-theme-input" type="text" value="${escapeHtml(state.weekTheme)}"
+                  class="w-full mt-0.5 text-sm font-medium text-slate-600 dark:text-slate-300 bg-transparent border-b border-transparent focus:border-indigo-500 outline-none pb-0.5" />
+              </div>
+            </div>
+
+            <!-- 4 Live KPI Cards -->
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+              <div class="rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700/70 p-3.5">
+                <div class="flex items-center justify-between text-xs font-semibold text-slate-500"><span>Big Rocks</span><span class="text-indigo-600 dark:text-indigo-400 font-extrabold">${m.rocksPct}%</span></div>
+                <div class="w-full h-1.5 bg-slate-200 dark:bg-slate-700 rounded-full mt-2 overflow-hidden"><div class="h-full bg-indigo-600 rounded-full" style="width:${m.rocksPct}%"></div></div>
+                <p class="text-[11px] text-slate-400 mt-1.5">${m.doneRocks}/${m.totalRocks} done · ${m.totalHours}h planned</p>
+              </div>
+              <div class="rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700/70 p-3.5">
+                <div class="flex items-center justify-between text-xs font-semibold text-slate-500"><span>Sharpen the Saw</span><span class="text-amber-600 dark:text-amber-400 font-extrabold">${m.sawPct}%</span></div>
+                <div class="w-full h-1.5 bg-slate-200 dark:bg-slate-700 rounded-full mt-2 overflow-hidden"><div class="h-full bg-amber-500 rounded-full" style="width:${m.sawPct}%"></div></div>
+                <p class="text-[11px] text-slate-400 mt-1.5">${m.doneSaw}/${m.totalSaw} renewal pillars</p>
+              </div>
+              <div class="rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700/70 p-3.5">
+                <div class="flex items-center justify-between text-xs font-semibold text-slate-500"><span>Daily Habits</span><span class="text-emerald-600 dark:text-emerald-400 font-extrabold">${m.habitsPct}%</span></div>
+                <div class="w-full h-1.5 bg-slate-200 dark:bg-slate-700 rounded-full mt-2 overflow-hidden"><div class="h-full bg-emerald-500 rounded-full" style="width:${m.habitsPct}%"></div></div>
+                <p class="text-[11px] text-slate-400 mt-1.5">Weekly target hit rate</p>
+              </div>
+              <div class="rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700/70 p-3.5">
+                <div class="flex items-center justify-between text-xs font-semibold text-slate-500"><span>Focus Today</span><span class="text-indigo-600 dark:text-indigo-400 font-extrabold">${m.todayFocusMins}m</span></div>
+                <div class="w-full h-1.5 bg-slate-200 dark:bg-slate-700 rounded-full mt-2 overflow-hidden"><div class="h-full bg-indigo-500 rounded-full" style="width:${Math.min(100, Math.round((m.todayFocusMins / 120) * 100))}%"></div></div>
+                <p class="text-[11px] text-slate-400 mt-1.5">${m.todayPomos} Pomodoros completed</p>
+              </div>
+            </div>
+          </section>
+
+          <!-- Habit 7: Sharpen the Saw (4 Renewal Cards) -->
+          <section class="space-y-3">
+            <h2 class="text-base font-bold text-slate-900 dark:text-white px-1">Habit 7 · Sharpen the Saw</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+              ${state.sharpenSaw.map(item => `
+                <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 shadow-xs flex flex-col gap-2">
+                  <div class="flex items-center justify-between">
+                    <span class="text-xs font-extrabold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">${escapeHtml(item.pillar)}</span>
+                    <button data-toggle-saw="${item.id}" class="w-6 h-6 rounded-lg border-2 flex items-center justify-center transition-colors ${
+                      item.done ? 'bg-emerald-500 border-emerald-500 text-white' : 'border-slate-300 dark:border-slate-600'
+                    }">
+                      ${item.done ? '<svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg>' : ''}
+                    </button>
+                  </div>
+                  <textarea data-saw-goal="${item.id}" rows="2" class="w-full text-xs sm:text-sm bg-transparent resize-none outline-none text-slate-700 dark:text-slate-300 ${item.done ? 'line-through opacity-60' : ''}">${escapeHtml(item.goal)}</textarea>
+                </div>
+              `).join('')}
+            </div>
+          </section>
+
+          <!-- Roles & Quadrant II Big Rocks -->
+          <section class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-xs space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h2 class="text-base font-bold text-slate-900 dark:text-white">Roles & Quadrant II Big Rocks</h2>
+                <p class="text-xs text-slate-500">Total planned: ${m.totalHours}h across ${m.totalRocks} Big Rocks</p>
+              </div>
+              <div class="flex flex-wrap items-center gap-2">
+                <div class="flex items-center gap-1 bg-slate-100 dark:bg-slate-800 p-1 rounded-xl">
+                  ${['ALL', 'Q2', 'Q1', 'Q3'].map(q => `
+                    <button data-filter-q="${q}" class="px-2.5 py-1 rounded-lg text-xs font-bold transition-colors ${
+                      ui.filterQuadrant === q ? 'bg-white dark:bg-slate-900 text-indigo-600 dark:text-indigo-400 shadow-xs' : 'text-slate-500'
+                    }">${q === 'ALL' ? 'All' : q}</button>
+                  `).join('')}
+                </div>
+                <button id="add-big-rock-btn" class="px-3.5 h-9 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">+ Add Big Rock</button>
+              </div>
+            </div>
+
+            <div class="space-y-2.5">
+              ${filteredRocks.map(rock => `
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3.5 rounded-xl border border-slate-200/80 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-800/40">
+                  <div class="flex items-start gap-3 min-w-0 flex-1">
+                    <button data-toggle-rock="${rock.id}" class="mt-0.5 w-6 h-6 rounded-lg border-2 flex items-center justify-center shrink-0 ${
+                      rock.done ? 'bg-emerald-500 border-emerald-500 text-white' : 'border-slate-300 dark:border-slate-600'
+                    }">
+                      ${rock.done ? '<svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg>' : ''}
+                    </button>
+                    <div class="min-w-0 flex-1">
+                      <p class="text-sm font-semibold ${rock.done ? 'line-through text-slate-400' : 'text-slate-800 dark:text-slate-100'}">${escapeHtml(rock.title)}</p>
+                      <div class="flex flex-wrap items-center gap-1.5 mt-1.5">
+                        <span class="px-2 py-0.5 rounded-md text-[11px] font-bold bg-indigo-50 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300">${escapeHtml(rock.role)}</span>
+                        <span class="px-2 py-0.5 rounded-md text-[11px] font-bold ${rock.quadrant === 'Q2' ? 'bg-emerald-50 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300' : 'bg-amber-50 dark:bg-amber-950 text-amber-700 dark:text-amber-300'}">${rock.quadrant}</span>
+                        <span class="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">${rock.day}</span>
+                        <span class="text-[11px] font-medium text-slate-500">${rock.hours}h</span>
+                        ${rock.pomodoros ? `<span class="text-[11px] font-bold text-indigo-600 dark:text-indigo-400">🍅 ${rock.pomodoros}</span>` : ''}
+                      </div>
+                    </div>
+                  </div>
+                  <div class="flex items-center justify-end gap-1.5 shrink-0">
+                    <button data-focus-rock="${rock.id}" class="w-9 h-9 rounded-xl bg-indigo-50 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-400 hover:bg-indigo-100 flex items-center justify-center" title="Start Pomodoro">
+                      <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
+                    </button>
+                    <button data-delete-rock="${rock.id}" class="w-9 h-9 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-rose-50 dark:hover:bg-rose-950 hover:text-rose-600 text-slate-400 flex items-center justify-center" title="Delete">
+                      <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18"></path><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"></path><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"></path></svg>
+                    </button>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </section>
+
+          <!-- Sand & Pebbles Parking Lot -->
+          <section class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-xs space-y-3.5">
+            <div>
+              <h2 class="text-base font-bold text-slate-900 dark:text-white">Sand & Pebbles (Parking Lot)</h2>
+              <p class="text-xs text-slate-500">Minor errands & admin so they don't crowd out Quadrant II work</p>
+            </div>
+            <form id="add-sand-form" class="flex flex-col sm:flex-row gap-2">
+              <input id="sand-text-input" type="text" placeholder="Add minor task or errand..." class="flex-1 h-10 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3.5 text-sm outline-none focus:border-indigo-500" />
+              <div class="flex gap-2">
+                <select id="sand-priority-input" class="h-10 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 text-xs font-semibold">
+                  <option value="Low">Low</option>
+                  <option value="Med" selected>Med</option>
+                  <option value="High">High</option>
+                </select>
+                <button type="submit" class="px-4 h-10 rounded-xl bg-slate-900 dark:bg-indigo-600 text-white text-xs font-bold">Add</button>
+              </div>
+            </form>
+            <div class="space-y-2">
+              ${state.sandPebbles.map(sp => `
+                <div class="flex items-center justify-between gap-3 p-2.5 rounded-xl border border-slate-200/70 dark:border-slate-800">
+                  <div class="flex items-center gap-2.5 min-w-0">
+                    <button data-toggle-sand="${sp.id}" class="w-5 h-5 rounded-md border-2 flex items-center justify-center shrink-0 ${
+                      sp.done ? 'bg-emerald-500 border-emerald-500 text-white' : 'border-slate-300 dark:border-slate-600'
+                    }">
+                      ${sp.done ? '<svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg>' : ''}
+                    </button>
+                    <span class="text-sm truncate ${sp.done ? 'line-through text-slate-400' : 'text-slate-700 dark:text-slate-200'}">${escapeHtml(sp.text)}</span>
+                  </div>
+                  <div class="flex items-center gap-2 shrink-0">
+                    <span class="px-2 py-0.5 rounded-md text-[10px] font-bold ${
+                      sp.priority === 'High' ? 'bg-rose-50 dark:bg-rose-950 text-rose-600' : sp.priority === 'Med' ? 'bg-amber-50 dark:bg-amber-950 text-amber-600' : 'bg-slate-100 dark:bg-slate-800 text-slate-500'
+                    }">${sp.priority}</span>
+                    <button data-delete-sand="${sp.id}" class="text-slate-400 hover:text-rose-500 p-1">✕</button>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </section>
+        </div>
+      `;
+    }
+
+    function bindCompassEvents() {
+      document.getElementById('week-title-input')?.addEventListener('input', e => { state.weekTitle = e.target.value; scheduleSave(); });
+      document.getElementById('week-theme-input')?.addEventListener('input', e => { state.weekTheme = e.target.value; scheduleSave(); });
+
+      document.querySelectorAll('[data-toggle-saw]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const item = state.sharpenSaw.find(s => s.id === btn.dataset.toggleSaw);
+          if (item) { item.done = !item.done; scheduleSave(); render(); }
+        });
+      });
+      document.querySelectorAll('[data-saw-goal]').forEach(el => {
+        el.addEventListener('input', e => {
+          const item = state.sharpenSaw.find(s => s.id === el.dataset.sawGoal);
+          if (item) { item.goal = e.target.value; scheduleSave(); }
+        });
+      });
+
+      document.querySelectorAll('[data-filter-q]').forEach(btn => {
+        btn.addEventListener('click', () => { ui.filterQuadrant = btn.dataset.filterQ; render(); });
+      });
+
+      document.getElementById('add-big-rock-btn')?.addEventListener('click', openAddBigRockModal);
+
+      document.querySelectorAll('[data-toggle-rock]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const r = state.bigRocks.find(x => x.id === btn.dataset.toggleRock);
+          if (r) { r.done = !r.done; scheduleSave(); render(); }
+        });
+      });
+      document.querySelectorAll('[data-focus-rock]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const r = state.bigRocks.find(x => x.id === btn.dataset.focusRock);
+          if (r) launchFocusFor('rock', r.id, r.title);
+        });
+      });
+      document.querySelectorAll('[data-delete-rock]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.bigRocks = state.bigRocks.filter(x => x.id !== btn.dataset.deleteRock);
+          scheduleSave(true);
+          render();
+        });
+      });
+
+      document.getElementById('add-sand-form')?.addEventListener('submit', e => {
+        e.preventDefault();
+        const input = document.getElementById('sand-text-input');
+        const prio = document.getElementById('sand-priority-input').value;
+        const text = input.value.trim();
+        if (!text) return;
+        state.sandPebbles.unshift({ id: uid('sp'), text, priority: prio, done: false });
+        input.value = '';
+        scheduleSave(true);
+        render();
+      });
+      document.querySelectorAll('[data-toggle-sand]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const sp = state.sandPebbles.find(x => x.id === btn.dataset.toggleSand);
+          if (sp) { sp.done = !sp.done; scheduleSave(); render(); }
+        });
+      });
+      document.querySelectorAll('[data-delete-sand]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.sandPebbles = state.sandPebbles.filter(x => x.id !== btn.dataset.deleteSand);
+          scheduleSave(true);
+          render();
+        });
+      });
+    }
+
+    function openAddBigRockModal() {
+      openModal(`
+        <h3 class="text-lg font-bold mb-4">Add Quadrant II Big Rock</h3>
+        <form id="new-rock-form" class="space-y-3.5">
+          <div>
+            <label class="block text-xs font-semibold text-slate-500 mb-1">Big Rock Title</label>
+            <input id="nr-title" type="text" required placeholder="e.g., Complete literature review draft"
+              class="w-full h-11 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3.5 text-sm outline-none focus:border-indigo-500" />
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-semibold text-slate-500 mb-1">Life Role</label>
+              <select id="nr-role" class="w-full h-11 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 text-sm">
+                ${LIFE_ROLES.map(r => `<option value="${r}">${r}</option>`).join('')}
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-500 mb-1">Quadrant</label>
+              <select id="nr-quad" class="w-full h-11 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 text-sm">
+                <option value="Q2" selected>Q2 (Important, Not Urgent)</option>
+                <option value="Q1">Q1 (Urgent & Important)</option>
+                <option value="Q3">Q3 (Urgent, Not Important)</option>
+              </select>
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-semibold text-slate-500 mb-1">Assigned Day</label>
+              <select id="nr-day" class="w-full h-11 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 text-sm">
+                ${DAYS.map(d => `<option value="${d}" ${d === actualToday ? 'selected' : ''}>${DAY_FULL[d]}</option>`).join('')}
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-500 mb-1">Est. Hours</label>
+              <input id="nr-hours" type="number" step="0.5" min="0.5" max="40" value="2"
+                class="w-full h-11 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3.5 text-sm" />
+            </div>
+          </div>
+          <div class="flex justify-end gap-2 pt-2">
+            <button type="button" id="cancel-modal-btn" class="px-4 h-10 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-bold">Cancel</button>
+            <button type="submit" class="px-5 h-10 rounded-xl bg-indigo-600 text-white text-xs font-bold">Save Big Rock</button>
+          </div>
+        </form>
+      `);
+      document.getElementById('cancel-modal-btn')?.addEventListener('click', closeModal);
+      document.getElementById('new-rock-form')?.addEventListener('submit', e => {
+        e.preventDefault();
+        state.bigRocks.push({
+          id: uid('br'),
+          title: document.getElementById('nr-title').value.trim(),
+          role: document.getElementById('nr-role').value,
+          quadrant: document.getElementById('nr-quad').value,
+          day: document.getElementById('nr-day').value,
+          hours: parseFloat(document.getElementById('nr-hours').value) || 1,
+          pomodoros: 0,
+          done: false
+        });
+        scheduleSave(true);
+        closeModal();
+        render();
+        showToast('Big Rock added');
+      });
+    }
+
+    /* =========================================================================
+       VIEW 4: WEEKLY SCHEDULE ("SCHEDULE" TAB)
+       ========================================================================= */
+    function renderScheduleView() {
+      const mDay = ui.scheduleMobileDay;
+      return `
+        <div class="animate-view space-y-4">
+          <div class="flex items-center justify-between px-1">
+            <div>
+              <h2 class="text-base font-bold text-slate-900 dark:text-white">Weekly Time-Block Schedule</h2>
+              <p class="text-xs text-slate-500">Tap any block to edit or launch a Pomodoro Focus session</p>
+            </div>
+          </div>
+
+          <!-- Mobile View: Day Tabs + Stacked Cards -->
+          <div class="md:hidden space-y-3">
+            <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1">
+              ${DAYS.map(d => `
+                <button data-sched-mday="${d}" class="px-3.5 py-2 rounded-xl text-xs font-bold shrink-0 border ${
+                  d === mDay ? 'bg-indigo-600 text-white border-indigo-600' : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300'
+                }">${d}</button>
+              `).join('')}
+            </div>
+            <div class="space-y-2.5">
+              ${SCHEDULE_BLOCKS.map(b => {
+                const val = state.schedule[mDay]?.[b.id] || '';
+                return `
+                  <button data-open-sched="${mDay}:${b.id}" class="w-full text-left p-3.5 rounded-2xl border transition-all ${
+                    b.highlight
+                      ? 'bg-indigo-50/80 dark:bg-indigo-950/40 border-indigo-200 dark:border-indigo-800'
+                      : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800'
+                  }">
+                    <div class="flex items-center justify-between">
+                      <span class="text-xs font-bold ${b.highlight ? 'text-indigo-700 dark:text-indigo-400' : 'text-slate-700 dark:text-slate-300'}">${b.label}</span>
+                      <span class="text-[11px] text-slate-400">${b.time}</span>
+                    </div>
+                    <p class="text-sm mt-1 ${val ? 'text-slate-900 dark:text-slate-100 font-medium' : 'text-slate-400 italic'}">${val ? escapeHtml(val) : 'Tap to add...'}</p>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+          </div>
+
+          <!-- Desktop View: Full Mon-Sun Matrix -->
+          <div class="hidden md:block bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs overflow-x-auto">
+            <table class="w-full border-collapse text-left min-w-[900px]">
+              <thead>
+                <tr class="border-b border-slate-200 dark:border-slate-800 bg-slate-50/80 dark:bg-slate-800/60">
+                  <th class="p-3 text-xs font-bold text-slate-500 w-36">Time Block</th>
+                  ${DAYS.map(d => `
+                    <th class="p-3 text-xs font-bold ${d === actualToday ? 'text-indigo-600 dark:text-indigo-400' : 'text-slate-700 dark:text-slate-300'}">${d}${d === actualToday ? ' · Today' : ''}</th>
+                  `).join('')}
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200/80 dark:divide-slate-800">
+                ${SCHEDULE_BLOCKS.map(b => `
+                  <tr class="${b.highlight ? 'bg-indigo-50/40 dark:bg-indigo-950/20' : ''}">
+                    <td class="p-3 align-top">
+                      <div class="text-xs font-bold ${b.highlight ? 'text-indigo-700 dark:text-indigo-400' : 'text-slate-800 dark:text-slate-200'}">${b.label}</div>
+                      <div class="text-[11px] text-slate-400">${b.time}</div>
+                    </td>
+                    ${DAYS.map(d => {
+                      const val = state.schedule[d]?.[b.id] || '';
+                      return `
+                        <td class="p-1.5 align-top">
+                          <button data-open-sched="${d}:${b.id}" class="w-full min-h-[60px] p-2 rounded-xl text-left text-xs transition-colors border border-transparent hover:border-indigo-300 dark:hover:border-indigo-700 hover:bg-indigo-50/40 dark:hover:bg-indigo-950/30 ${
+                            val ? 'text-slate-800 dark:text-slate-200 font-medium' : 'text-slate-300 dark:text-slate-600'
+                          }">
+                            ${val ? escapeHtml(val) : '+'}
+                          </button>
+                        </td>
+                      `;
+                    }).join('')}
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    function bindScheduleEvents() {
+      document.querySelectorAll('[data-sched-mday]').forEach(btn => {
+        btn.addEventListener('click', () => { ui.scheduleMobileDay = btn.dataset.schedMday; render(); });
+      });
+      document.querySelectorAll('[data-open-sched]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const [day, blockId] = btn.dataset.openSched.split(':');
+          openScheduleEditModal(day, blockId);
+        });
+      });
+    }
+
+    function openScheduleEditModal(day, blockId) {
+      const block = SCHEDULE_BLOCKS.find(b => b.id === blockId) || { label: 'Block', time: '' };
+      const currentVal = state.schedule[day]?.[blockId] || '';
+      openModal(`
+        <div class="mb-4">
+          <div class="text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">${DAY_FULL[day]} · ${block.time}</div>
+          <h3 class="text-lg font-bold">${block.label}</h3>
+        </div>
+        <textarea id="sched-modal-text" rows="3" placeholder="What will you focus on during this block?"
+          class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 p-3.5 text-sm outline-none focus:border-indigo-500">${escapeHtml(currentVal)}</textarea>
+        <div class="flex items-center justify-between gap-2 pt-4">
+          <div class="flex items-center gap-1.5">
+            <button id="sched-clear-btn" class="px-3 h-10 rounded-xl text-xs font-bold text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950">Clear</button>
+            <button id="sched-focus-btn" class="px-3.5 h-10 rounded-xl text-xs font-bold bg-indigo-50 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 flex items-center gap-1.5">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
+              Focus
+            </button>
+          </div>
+          <div class="flex items-center gap-2">
+            <button id="sched-cancel-btn" class="px-3.5 h-10 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-bold">Cancel</button>
+            <button id="sched-save-btn" class="px-5 h-10 rounded-xl bg-indigo-600 text-white text-xs font-bold">Save</button>
+          </div>
+        </div>
+      `);
+      const textarea = document.getElementById('sched-modal-text');
+      document.getElementById('sched-cancel-btn')?.addEventListener('click', closeModal);
+      document.getElementById('sched-clear-btn')?.addEventListener('click', () => {
+        if (!state.schedule[day]) state.schedule[day] = {};
+        state.schedule[day][blockId] = '';
+        scheduleSave(true);
+        closeModal();
+        render();
+      });
+      document.getElementById('sched-save-btn')?.addEventListener('click', () => {
+        if (!state.schedule[day]) state.schedule[day] = {};
+        state.schedule[day][blockId] = textarea.value.trim();
+        scheduleSave(true);
+        closeModal();
+        render();
+      });
+      document.getElementById('sched-focus-btn')?.addEventListener('click', () => {
+        const text = textarea.value.trim() || `${DAY_FULL[day]} ${block.label}`;
+        if (!state.schedule[day]) state.schedule[day] = {};
+        state.schedule[day][blockId] = textarea.value.trim();
+        scheduleSave(true);
+        closeModal();
+        launchFocusFor(blockId === 'bigRock' ? 'daily' : 'schedule', blockId, text);
+      });
+    }
+
+    /* =========================================================================
+       VIEW 5: HABITS & SUNDAY REVIEW ("HABITS" TAB)
+       ========================================================================= */
+    function renderHabitsView() {
+      return `
+        <div class="animate-view space-y-5">
+          <!-- Mon-Sun Habit Matrix -->
+          <section class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-xs space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h2 class="text-base font-bold text-slate-900 dark:text-white">Daily Non-Negotiables (Mon–Sun)</h2>
+                <p class="text-xs text-slate-500">Tap circles to check off your habits</p>
+              </div>
+              <button id="add-habit-btn" class="px-3.5 h-9 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">+ Add Habit</button>
+            </div>
+
+            <div class="overflow-x-auto">
+              <table class="w-full text-left min-w-[640px]">
+                <thead>
+                  <tr class="text-[11px] font-bold uppercase tracking-wider text-slate-400 border-b border-slate-200 dark:border-slate-800">
+                    <th class="pb-2.5 pr-3">Habit</th>
+                    ${DAYS.map(d => `<th class="pb-2.5 text-center w-10 ${d === actualToday ? 'text-indigo-600 dark:text-indigo-400' : ''}">${d}</th>`).join('')}
+                    <th class="pb-2.5 pl-3 w-32">Hit Rate</th>
+                    <th class="pb-2.5 w-8"></th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+                  ${state.habits.map(h => {
+                    const count = DAYS.filter(d => h.days?.[d]).length;
+                    const pct = Math.min(100, Math.round((count / (h.target || 7)) * 100));
+                    return `
+                      <tr>
+                        <td class="py-3 pr-3">
+                          <input data-habit-name="${h.id}" type="text" value="${escapeHtml(h.name)}"
+                            class="w-full bg-transparent text-sm font-semibold outline-none focus:text-indigo-600" />
+                          <div class="text-[11px] text-slate-400">${escapeHtml(h.pillar)} · Target ${h.target}x/wk</div>
+                        </td>
+                        ${DAYS.map(d => {
+                          const checked = !!h.days?.[d];
+                          return `
+                            <td class="py-3 text-center">
+                              <button data-habit-cell="${h.id}:${d}" class="w-8 h-8 rounded-full border-2 inline-flex items-center justify-center transition-all ${
+                                checked ? 'bg-emerald-500 border-emerald-500 text-white' : 'border-slate-300 dark:border-slate-700 hover:border-emerald-400'
+                              }">
+                                ${checked ? '<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg>' : ''}
+                              </button>
+                            </td>
+                          `;
+                        }).join('')}
+                        <td class="py-3 pl-3">
+                          <div class="flex items-center justify-between text-xs font-bold mb-1">
+                            <span>${count}/${h.target}</span>
+                            <span class="text-emerald-600 dark:text-emerald-400">${pct}%</span>
+                          </div>
+                          <div class="w-full h-1.5 bg-slate-200 dark:bg-slate-700 rounded-full overflow-hidden">
+                            <div class="h-full bg-emerald-500 rounded-full" style="width:${pct}%"></div>
+                          </div>
+                        </td>
+                        <td class="py-3 text-right">
+                          <button data-delete-habit="${h.id}" class="text-slate-400 hover:text-rose-500 p-1" title="Remove habit">✕</button>
+                        </td>
+                      </tr>
+                    `;
+                  }).join('')}
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- 15-Minute Sunday Weekly Review -->
+          <section class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-xs space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h2 class="text-base font-bold text-slate-900 dark:text-white">15-Minute Sunday Weekly Review</h2>
+                <p class="text-xs text-slate-500">Auto-saves as you type</p>
+              </div>
+              <button id="weekly-reset-btn" class="px-4 h-10 rounded-xl border border-rose-200 dark:border-rose-900 bg-rose-50 dark:bg-rose-950/50 text-rose-600 dark:text-rose-400 text-xs font-bold hover:bg-rose-100">
+                Weekly Reset
+              </button>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1.5">1. Biggest Wins This Week</label>
+                <textarea data-review-key="wins" rows="3" placeholder="What Quadrant II milestones or habits went well?"
+                  class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 p-3 text-sm outline-none focus:border-indigo-500">${escapeHtml(state.review.wins)}</textarea>
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1.5">2. What Slipped & Circle of Influence</label>
+                <textarea data-review-key="slipped" rows="3" placeholder="What got in the way, and what is within your control to adjust?"
+                  class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 p-3 text-sm outline-none focus:border-indigo-500">${escapeHtml(state.review.slipped)}</textarea>
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1.5">3. Sharpen the Saw Check</label>
+                <textarea data-review-key="sawCheck" rows="3" placeholder="How are your energy, sleep, learning, and relationships?"
+                  class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 p-3 text-sm outline-none focus:border-indigo-500">${escapeHtml(state.review.sawCheck)}</textarea>
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1.5">4. #1 Focus for Next Week</label>
+                <textarea data-review-key="nextFocus" rows="3" placeholder="If you only nail one thing next week, what is it?"
+                  class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 p-3 text-sm outline-none focus:border-indigo-500">${escapeHtml(state.review.nextFocus)}</textarea>
+              </div>
+            </div>
+          </section>
+        </div>
+      `;
+    }
+
+    function bindHabitsEvents() {
+      document.querySelectorAll('[data-habit-cell]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const [id, day] = btn.dataset.habitCell.split(':');
+          const h = state.habits.find(x => x.id === id);
+          if (h) { h.days[day] = !h.days[day]; scheduleSave(); render(); }
+        });
+      });
+      document.querySelectorAll('[data-habit-name]').forEach(input => {
+        input.addEventListener('input', e => {
+          const h = state.habits.find(x => x.id === input.dataset.habitName);
+          if (h) { h.name = e.target.value; scheduleSave(); }
+        });
+      });
+      document.querySelectorAll('[data-delete-habit]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.habits = state.habits.filter(x => x.id !== btn.dataset.deleteHabit);
+          scheduleSave(true);
+          render();
+        });
+      });
+      document.getElementById('add-habit-btn')?.addEventListener('click', openAddHabitModal);
+
+      document.querySelectorAll('[data-review-key]').forEach(el => {
+        el.addEventListener('input', e => {
+          state.review[el.dataset.reviewKey] = e.target.value;
+          scheduleSave();
+        });
+      });
+
+      document.getElementById('weekly-reset-btn')?.addEventListener('click', openWeeklyResetModal);
+    }
+
+    function openAddHabitModal() {
+      openModal(`
+        <h3 class="text-lg font-bold mb-4">Add Daily Habit</h3>
+        <form id="new-habit-form" class="space-y-3.5">
+          <div>
+            <label class="block text-xs font-semibold text-slate-500 mb-1">Habit Name</label>
+            <input id="nh-name" type="text" required placeholder="e.g., Read 15 pages before bed"
+              class="w-full h-11 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3.5 text-sm outline-none focus:border-indigo-500" />
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-semibold text-slate-500 mb-1">Pillar</label>
+              <select id="nh-pillar" class="w-full h-11 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 text-sm">
+                <option value="Physical">Physical</option>
+                <option value="Mental">Mental</option>
+                <option value="Social / Emotional">Social / Emotional</option>
+                <option value="Spiritual">Spiritual</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-500 mb-1">Weekly Target (days)</label>
+              <input id="nh-target" type="number" min="1" max="7" value="5"
+                class="w-full h-11 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3.5 text-sm" />
+            </div>
+          </div>
+          <div class="flex justify-end gap-2 pt-2">
+            <button type="button" id="cancel-habit-btn" class="px-4 h-10 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-bold">Cancel</button>
+            <button type="submit" class="px-5 h-10 rounded-xl bg-emerald-600 text-white text-xs font-bold">Add Habit</button>
+          </div>
+        </form>
+      `);
+      document.getElementById('cancel-habit-btn')?.addEventListener('click', closeModal);
+      document.getElementById('new-habit-form')?.addEventListener('submit', e => {
+        e.preventDefault();
+        state.habits.push({
+          id: uid('hab'),
+          name: document.getElementById('nh-name').value.trim(),
+          pillar: document.getElementById('nh-pillar').value,
+          target: Math.min(7, Math.max(1, parseInt(document.getElementById('nh-target').value, 10) || 5)),
+          days: emptyDaysMap()
+        });
+        scheduleSave(true);
+        closeModal();
+        render();
+        showToast('Habit added');
+      });
+    }
+
+    function openWeeklyResetModal() {
+      openModal(`
+        <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-2">Start a Fresh Week?</h3>
+        <p class="text-sm text-slate-600 dark:text-slate-300 mb-5">
+          This will clear all habit checkmarks, Big Rock & Sharpen the Saw checkboxes, Pomodoro session logs, and Sunday review notes. Your recurring schedule, roles, and habits will stay intact.
+        </p>
+        <div class="flex justify-end gap-2">
+          <button id="cancel-reset-btn" class="px-4 h-10 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-bold">Cancel</button>
+          <button id="confirm-reset-btn" class="px-5 h-10 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold">Reset Week</button>
+        </div>
+      `);
+      document.getElementById('cancel-reset-btn')?.addEventListener('click', closeModal);
+      document.getElementById('confirm-reset-btn')?.addEventListener('click', () => {
+        state.sharpenSaw.forEach(s => { s.done = false; });
+        state.bigRocks.forEach(r => { r.done = false; r.pomodoros = 0; });
+        state.dailyBigRockDone = emptyDaysMap();
+        state.habits.forEach(h => { h.days = emptyDaysMap(); });
+        state.review = { wins: '', slipped: '', sawCheck: '', nextFocus: '' };
+        state.pomodoro.logs = [];
+        scheduleSave(true);
+        closeModal();
+        render();
+        showToast('Fresh week ready!');
+      });
+    }
+
+    /* =========================================================================
+       GLOBAL EVENT LISTENERS & BOOT
+       ========================================================================= */
+    document.querySelectorAll('[data-tab]').forEach(btn => {
+      btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+    });
+
+    document.getElementById('theme-toggle-btn')?.addEventListener('click', toggleTheme);
+
+    document.getElementById('mini-pomo-jump')?.addEventListener('click', () => switchTab('focus'));
+    document.getElementById('mini-pomo-toggle')?.addEventListener('click', () => pomo.running ? pausePomo() : startPomo());
+
+    document.getElementById('modal-backdrop')?.addEventListener('click', (e) => {
+      if (e.target.id === 'modal-backdrop') closeModal();
+    });
+
+    initTheme();
+    initCloudSync();
+  </script>
+</body>
+</html>pbpaste > index.html && head -n 3 index.html
